@@ -1,0 +1,407 @@
+
+/* DISEÑO GENERAL */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f4f1ea;
+  color: #263238;
+}
+
+/* ENCABEZADO */
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 30px;
+  background-color: #193D36;
+  color: white;
+  margin-bottom: 30px;
+}
+
+.logo-biblioteca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-biblioteca h2 {
+  font-size: 20px;
+  margin: 0;
+}
+
+.navegacion {
+  display: flex;
+  gap: 25px;
+}
+
+.navegacion a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.navegacion a:hover {
+  color: #E5D6AC;
+}
+
+/* CONTENIDO PRINCIPAL */
+main {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+section {
+  background-color: white;
+  padding: 20px;
+  margin-bottom: 25px;
+  border-radius: 10px;
+}
+
+/* BIENVENIDA */
+.bienvenida {
+  background: linear-gradient(
+    120deg,
+    #193D36,
+    #326B59
+  );
+  color: white;
+  padding: 65px 40px;
+  border-radius: 12px;
+  margin-bottom: 35px;
+}
+
+.contenido-bienvenida {
+  max-width: 700px;
+}
+
+.subtitulo-bienvenida {
+  font-size: 13px;
+  letter-spacing: 3px;
+  font-weight: bold;
+  color: #D9C99B;
+}
+
+.bienvenida h1 {
+  font-size: 36px;
+  margin: 15px 0;
+}
+
+.bienvenida p {
+  line-height: 1.7;
+}
+
+.boton-explorar {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 12px 20px;
+  background-color: #E5D6AC;
+  color: #193D36;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.boton-explorar:hover {
+  background-color: #F2E8CE;
+}
+
+/* BUSCADOR */
+#buscador {
+  width: 100%;
+  max-width: 450px;
+  padding: 12px;
+  margin: 15px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+#buscador:focus {
+  outline: 2px solid #245C4F;
+}
+
+/* MENÚ DE CATEGORÍAS */
+.menu-categorias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.boton-categoria {
+  padding: 9px 16px;
+  border: 1px solid #326B59;
+  border-radius: 20px;
+  background-color: white;
+  color: #326B59;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.boton-categoria:hover {
+  background-color: #E4EEE9;
+}
+
+.boton-categoria.activa {
+  background-color: #245C4F;
+  color: white;
+}
+
+/* CATÁLOGO */
+.contenedor-libros {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(230px, 1fr)
+  );
+  gap: 25px;
+  margin-top: 25px;
+}
+
+.tarjeta-libro {
+  background-color: white;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tarjeta-libro:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.14);
+}
+
+.imagen-portada {
+  width: 100%;
+  height: 230px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.informacion-libro h3 {
+  color: #193D36;
+  margin-bottom: 10px;
+}
+
+.informacion-libro p {
+  color: #555;
+  font-size: 14px;
+  margin: 5px 0;
+}
+
+.descripcion-libro {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.5;
+  margin-top: 10px;
+}
+
+/* BOTONES DE ARCHIVOS */
+.grupo-archivo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.boton-libro {
+  display: block;
+  width: 100%;
+  padding: 10px 5px;
+  border: none;
+  border-radius: 6px;
+  background-color: #245C4F;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.boton-libro:hover {
+  background-color: #193D36;
+}
+
+/* MENSAJES */
+#mensaje-resultados {
+  margin-top: 15px;
+  font-weight: bold;
+  color: #245C4F;
+}
+
+/* LECTOR */
+#lector-libro {
+  margin-top: 30px;
+  padding: 20px;
+  background-color: white;
+  border-radius: 8px;
+}
+
+#visor-pdf {
+  display: block;
+  width: 100%;
+  height: 650px;
+  margin-top: 20px;
+  border: none;
+}
+
+#cerrar-lector {
+  padding: 10px 15px;
+  background-color: #245C4F;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#cerrar-lector:hover {
+  background-color: #174438;
+}
+
+/* SECCIÓN ACERCA DE */
+.acerca {
+  background-color: #EAF0EC;
+  padding: 45px 35px;
+  border-radius: 12px;
+  margin-top: 45px;
+  margin-bottom: 30px;
+}
+
+.contenido-acerca {
+  max-width: 850px;
+  margin: auto;
+}
+
+.acerca h2 {
+  color: #193D36;
+  margin-bottom: 20px;
+}
+
+.acerca h3 {
+  color: #326B59;
+  margin-top: 25px;
+}
+
+.acerca p {
+  color: #555;
+  line-height: 1.8;
+  text-align: justify;
+}
+
+/* ADAPTACIÓN PARA CELULARES Y TABLETAS */
+@media (max-width: 768px) {
+
+  .encabezado {
+    flex-direction: column;
+    gap: 18px;
+    padding: 20px;
+  }
+
+  .navegacion {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .bienvenida {
+    padding: 40px 25px;
+  }
+
+  .bienvenida h1 {
+    font-size: 28px;
+  }
+
+  .contenedor-libros {
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(190px, 1fr)
+    );
+    gap: 15px;
+  }
+
+  .acerca {
+    padding: 30px 20px;
+  }
+}
+
+/* ADAPTACIÓN PARA CELULARES PEQUEÑOS */
+@media (max-width: 480px) {
+
+  .contenedor-libros {
+    grid-template-columns: 1fr;
+  }
+
+  .tarjeta-libro {
+    max-width: 350px;
+    width: 100%;
+    margin: auto;
+  }
+
+  .navegacion a {
+    font-size: 13px;
+  }
+
+  .grupo-archivo .boton-libro {
+    font-size: 11px;
+  }
+}
+
+/* Pie de página */
+.pie-pagina {
+  background-color: #193D36;
+  color: white;
+  padding: 35px 30px 15px;
+  margin-top: 45px;
+  border-radius: 10px;
+}
+
+.contenido-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  max-width: 1100px;
+  margin: auto;
+  padding-bottom: 25px;
+}
+
+.footer-info,
+.footer-creditos {
+  max-width: 400px;
+}
+
+.pie-pagina h3,
+.pie-pagina h4 {
+  color: #E5D6AC;
+}
+
+.pie-pagina p {
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.footer-final {
+  border-top: 1px solid rgba(255,255,255,0.25);
+  padding-top: 15px;
+  text-align: center;
+  font-size: 12px;
+}
+
+/* Adaptación del pie de página */
+@media (max-width: 768px) {
+  .contenido-footer {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
